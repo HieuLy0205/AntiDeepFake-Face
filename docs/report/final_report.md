@@ -9,7 +9,7 @@
 - **M5 — Lê Minh Thành, Nguyễn Phông:** Deepfake Detector (`src/deepfake/`, `docs/research/`)
 - **M6 — Lý Trọng Hiếu:** UI/UX, Tester & Báo cáo (`app/`, `tests/`, `docs/report/`)
 
-> **Lưu ý nguyên tắc NFR07:** Mọi số liệu đánh giá định lượng trong báo cáo này phải lấy trực tiếp từ kết quả chạy script của M2 (`results/`) và kiểm thử thực tế của M6 (`tests/`). Các ô `[TBD - Số liệu từ M2]` sẽ được điền sau khi hoàn tất thực nghiệm E1–E6 ở Ngày 12.
+> **Lưu ý nguyên tắc NFR07:** Chỉ công bố số liệu có tệp kết quả và nguồn chạy tương ứng trong `results/` hoặc nhật ký kiểm thử. ZIP hiện tại mới có benchmark M5 trên tập `val`; E1–E4 và E6 end-to-end chưa có prediction/latency log. Không dùng kết quả validation thay cho kết quả test độc lập.
 
 ---
 
@@ -76,38 +76,78 @@ Hệ thống xác thực khuôn mặt hiện đại thường đối mặt với
 ## 5. Tổng hợp Kết quả Thực nghiệm (E1–E6 — Số liệu từ M2)
 
 ### 5.1 E1 & E2 — Đánh giá Giai đoạn 1 (Anti-Spoof)
-- **E1 (Real vs Spoof trên dữ liệu tự thu thập, chọn ngưỡng trên tập `val`):**
-  - Ngưỡng tối ưu `τ_s`: `[TBD - Số liệu từ M2]`
-  - `APCER`: `[TBD]` | `BPCER`: `[TBD]` | `ACER`: `[TBD]`
-- **E2 (Phân loại 3 lớp `Real`, `Printed`, `On-screen` trên tập `test`):**
-  - Confusion Matrix 3×3: `[Chèn bảng/ảnh từ results/ của M2]`
+- **E1 (Real vs Spoof trên dữ liệu tự thu thập):** Chưa có prediction log `val/test` trong `results/`; chưa thể xác định `τ_s`, APCER, BPCER hoặc ACER.
+- **E2 (Phân loại 3 lớp `Real`, `Printed`, `On-screen` trên tập `test`):** Chưa có prediction log và confusion matrix 3×3. Không suy diễn từ unit test.
 
 ### 5.2 E3 — Kiểm tra Chéo miền (Cross-Domain: Dataset công khai vs Tự thu thập)
 | Nguồn dữ liệu / Thiết bị / Ánh sáng | APCER | BPCER | ACER | Nhận xét độ lệch miền |
 |---|---:|---:|---:|---|
-| Dataset công khai | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD - Phân tích M2 & M4]` |
-| Dữ liệu tự thu thập (Laptop webcam) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| Dữ liệu tự thu thập (Điện thoại / Ánh sáng yếu) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
+| Dataset công khai | Chưa có log E3 | Chưa có log E3 | Chưa có log E3 | Chưa đủ dữ liệu dự đoán theo miền |
+| Dữ liệu tự thu thập (Laptop webcam) | Chưa có dữ liệu | Chưa có dữ liệu | Chưa có dữ liệu | Chưa có bộ test trong ZIP |
+| Dữ liệu tự thu thập (Điện thoại / Ánh sáng yếu) | Chưa có dữ liệu | Chưa có dữ liệu | Chưa có dữ liệu | Chưa có bộ test trong ZIP |
 
 ### 5.3 E4 — Ảnh hưởng của Số frame Tổng hợp `N ∈ {1, 5, 10, 30}`
 | Số frame `N` | ACER | Độ trễ tổng (s) | Nhận xét đánh đổi tốc độ – ổn định |
 |---:|---:|---:|---|
-| `N = 1` | `[TBD]` | `[TBD]` | Nhạy với nhiễu chuyển động/chớp mắt đơn frame |
-| `N = 5` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `N = 10` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `N = 30` | `[TBD]` | `[TBD]` | `[TBD]` |
+| `N = 1` | Chưa có log | Chưa có log | Chưa đo |
+| `N = 5` | Chưa có log | Chưa có log | Chưa đo |
+| `N = 10` | Chưa có log | Chưa có log | Chưa đo |
+| `N = 30` | Chưa có log | Chưa có log | Chưa đo |
 
-### 5.4 E5 — Đánh giá Giai đoạn 2 (Deepfake & Hệ thống 4 lớp)
-- **Real vs Deepfake:** `AUC = [TBD]`, `Accuracy = [TBD]`.
-- **Hệ thống đầy đủ 4 lớp:** Confusion Matrix 4×4 `[Chèn từ results/ của M2]`.
+### 5.4 E5 — Benchmark Giai đoạn 2 (M5: Real vs Deepfake)
 
-### 5.5 E6 — Hiệu năng Hệ thống trên CPU
-| Chế độ đầu vào | Cấu hình (`N`, GĐ 1/2) | FPS trung bình | Độ trễ / frame (ms) | Đạt mục tiêu demo (`≥ 5 FPS`) |
-|---|---|---:|---:|---|
-| Ảnh đơn | `N = 1` | `[TBD]` | `[TBD]` | `[TBD]` |
-| Video ngắn | `N = 10`, GĐ 1 | `[TBD]` | `[TBD]` | `[TBD]` |
-| Video ngắn | `N = 10`, GĐ 1+2 | `[TBD]` | `[TBD]` | `[TBD]` |
-| Webcam | Bộ đệm trượt | `[TBD]` | `[TBD]` | `[TBD]` |
+Nguồn: `results/m5_val_benchmark.json` và `results/m5_val_predictions.csv`.
+Đây là **benchmark trên tập validation**, gồm 240 video (60 Real, 180 Deepfake), 5 frame/video.
+Các số dưới đây mô tả bốn model ứng viên; không phải kết quả test độc lập và không phải confusion
+matrix 4 lớp của pipeline hoàn chỉnh.
+
+| Model ID | ROC-AUC | EER | Accuracy tại ngưỡng 0.50 | Latency batch=1 (ms/frame) | FPS batch=1 |
+|---|---:|---:|---:|---:|---:|
+| `prithivMLmods/Deep-Fake-Detector-v2-Model` | 0.5936 | 0.4667 | 0.5375 | 66.66 | 15.00 |
+| `prithivMLmods/Deepfake-Detect-Siglip2` | 0.4819 | 0.5417 | 0.2958 | 79.28 | 12.61 |
+| `dima806/deepfake_vs_real_image_detection` | 0.4306 | 0.4806 | 0.5083 | 74.18 | 13.48 |
+| `king1oo1/deepfake-model` | **0.6203** | **0.4194** | **0.6333** | 87.93 | 11.37 |
+
+Model `king1oo1/deepfake-model` có ROC-AUC cao nhất trong bốn ứng viên ở lần benchmark validation này.
+Tại ngưỡng validation được chọn `0.5935`, model đạt accuracy `0.6417`, balanced accuracy `0.6167`,
+APCER `0.3333`, BPCER `0.4333`, ACER `0.3833`. Confusion matrix nhị phân tại ngưỡng này:
+
+| Nhãn thật \ Dự đoán | Real | Deepfake |
+|---|---:|---:|
+| Real | 34 | 26 |
+| Deepfake | 60 | 120 |
+
+![So sánh ROC-AUC của bốn model trên validation](../../results/e5_val_roc_auc_comparison.png)
+
+Các chỉ số trên được tính trên cùng tập validation dùng để lựa chọn ngưỡng, do đó chỉ mang tính
+đánh giá/hiệu chỉnh ban đầu. Cần chạy lại trên `test` độc lập trước khi kết luận khả năng tổng quát.
+Tệp benchmark hiện có **không** chứa confusion matrix 4 lớp `Real / Printed / On-screen / Deepfake`;
+không được thay bảng này bằng một ma trận 4 lớp giả định.
+
+### 5.5 E6 — Hiệu năng suy luận M5 trên CPU (một phần)
+
+Nguồn: trường `cpu_latency` trong `results/m5_val_benchmark.json`. Đây là thời gian suy luận model
+M5 trên CPU, không bao gồm đầy đủ đọc video, phát hiện mặt, nhánh Anti-Spoof, tổng hợp quyết định
+và render UI. Vì vậy bảng này chỉ là số đo thành phần, **chưa phải E6 end-to-end theo các chế độ ảnh/video/webcam**.
+
+| Model ID | Batch=1 mean (ms/frame) | Batch=1 FPS | Batch=10 ms/frame | Batch=10 FPS |
+|---|---:|---:|---:|---:|
+| `prithivMLmods/Deep-Fake-Detector-v2-Model` | 66.66 | 15.00 | 52.64 | 19.00 |
+| `prithivMLmods/Deepfake-Detect-Siglip2` | 79.28 | 12.61 | 62.82 | 15.92 |
+| `dima806/deepfake_vs_real_image_detection` | 74.18 | 13.48 | 62.94 | 15.89 |
+| `king1oo1/deepfake-model` | 87.93 | 11.37 | 72.87 | 13.72 |
+
+![FPS suy luận M5 trên CPU ở batch 1](../../results/m5_cpu_batch1_fps.png)
+
+| Chế độ đầu vào toàn pipeline | Trạng thái đo |
+|---|---|
+| Ảnh đơn | Chưa có log end-to-end |
+| Video ngắn, GĐ 1 | Chưa có log end-to-end |
+| Video ngắn, GĐ 1+2 | Chưa có log end-to-end |
+| Webcam | Chưa có log end-to-end |
+
+Muốn hoàn tất E6, cần ghi `latency_ms` theo từng lần chạy thực tế, kèm `input_mode` và `stage`,
+sau đó tổng hợp bằng `scripts/evaluate_experiments.py` theo `docs/experiments/EXPERIMENT_RUNBOOK.md`.
 
 ---
 

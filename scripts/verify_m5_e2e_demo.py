@@ -1,12 +1,13 @@
-"""End-to-end demo readiness audit & real-video M5 verification on CPU.
+"""Legacy M5 demo diagnostic (not a complete end-to-end system evaluation).
 
 Audits every stage of the demo flow:
   Input -> Frame Extraction -> Face Detection/Crop (224x224 RGB)
         -> Stage 1 Anti-Spoof (M4) -> Stage 2 Deepfake (M5 - REAL checkpoints)
         -> Decision (DD6/DD7) -> UI Rendering (bbox, label, probs, timeline, FPS)
 
-Also verifies all 3 trained M5 checkpoints on unseen `test` split MP4 videos (<= 30s)
-using M6's actual `app/components/validators.py` and `app/components/visualizer.py`.
+The current implementation uses a pass-through M4 spoof-score stub in its demo loop. Its output
+must not be reported as full-pipeline E6 or as a real four-class system evaluation. For a lightweight
+module/syntax audit use `scripts/audit_repo_readiness.py` instead.
 """
 
 from __future__ import annotations

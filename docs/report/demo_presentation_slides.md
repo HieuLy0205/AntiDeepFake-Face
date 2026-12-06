@@ -50,21 +50,25 @@
 ---
 
 ## Slide 6: Kết quả Thực nghiệm GĐ 1 — Anti-Spoof (E1, E2, E3)
-- **E1 (Real vs Spoof):** `APCER = [TBD]`, `BPCER = [TBD]`, `ACER = [TBD]` tại ngưỡng `τ_s = [TBD]`.
-- **E2 (3 lớp Real / Printed / On-screen):** Hiển thị Confusion Matrix `[Chèn ảnh từ results/]`.
-- **E3 (Chéo miền):** So sánh kết quả trên dataset công khai vs dữ liệu tự thu thập (theo thiết bị & ánh sáng).
+- **E1 (Real vs Spoof):** Chưa có prediction log `val/test` từ dữ liệu tự thu thập; chưa công bố `τ_s`, APCER, BPCER, ACER.
+- **E2 (3 lớp Real / Printed / On-screen):** Chưa có confusion matrix test 3×3; unit test không thay thế đánh giá trên tập test thật.
+- **E3 (Chéo miền):** Chưa có log dự đoán ghép theo domain; dữ liệu tự thu thập chưa có trong ZIP.
 
 ---
 
 ## Slide 7: Ảnh hưởng Số frame `N` & Nhánh Deepfake (E4, E5)
-- **E4 (`N ∈ {1, 5, 10, 30}`):** Biểu đồ đánh đổi giữa độ ổn định (`ACER`) và thời gian xử lý `[Chèn biểu đồ từ results/]`.
-- **E5 (GĐ 2 Deepfake & 4 lớp):** `AUC = [TBD]`, Confusion Matrix 4 lớp `[Chèn biểu đồ từ results/]`.
+- **E4 (`N ∈ {1, 5, 10, 30}`):** Chưa có log dự đoán/độ trễ theo từng N; chưa vẽ đường cong ACER–latency.
+- **E5 (M5 Real vs Deepfake, validation 240 video, 5 frame/video):** Model `king1oo1/deepfake-model` đạt ROC-AUC `0.6203`, EER `0.4194`, accuracy `0.6333` tại ngưỡng `0.50`. Đây là kết quả validation, không phải test độc lập; chưa có confusion matrix 4 lớp.
+
+![So sánh ROC-AUC E5 trên tập validation](../../results/e5_val_roc_auc_comparison.png)
 
 ---
 
 ## Slide 8: Hiệu năng Hệ thống & Kiểm thử (E6 & Mục II.7)
-- **E6 (CPU Performance):** Bảng FPS và độ trễ (ms/frame) theo từng chế độ đầu vào `[TBD từ M2]`.
-- **Kiểm thử (M6):** Unit test `pytest` cho 6 module + Integration test `run_pipeline` + 11 kịch bản kiểm thử UI (file hỏng, video dài, 0 mặt, nhiều mặt, lỗi webcam, sát ngưỡng).
+- **E6 (CPU Performance — M5 inference only):** Model M5 đạt 11.37–15.00 FPS ở batch=1 (66.66–87.93 ms/frame); batch=10 đạt 13.72–19.00 FPS. Chưa có đo end-to-end theo ảnh/video/webcam.
+
+![FPS suy luận M5 trên CPU, batch 1](../../results/m5_cpu_batch1_fps.png)
+- **Kiểm thử (M6):** Repository ghi nhận 75/75 test ở môi trường nhóm. Khi kiểm tra lại trong môi trường đóng gói hiện tại: 74 passed, 1 test không chạy do thiếu dependency `streamlit`; UI-09 vẫn chưa có nhật ký thực thi.
 
 ---
 

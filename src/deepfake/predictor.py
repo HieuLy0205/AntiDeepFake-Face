@@ -49,11 +49,12 @@ SUPPORTED_MODELS: Dict[str, Dict[str, str]] = {
     },
 }
 
-# Default model selected empirically from RTFS-800 held-out test E5 benchmark:
-# king1oo1/deepfake-model + m5_rtfs_siglip2_adapter.pt achieved TEST ROC-AUC = 0.9656,
-# EER = 0.0667, ACER = 0.0900 at val-calibrated tau_d = 0.6693 (11-14 FPS on CPU).
+# Default pretrained model. The optional fine-tuned adapter is not distributed in this repo.
+# Without that adapter, the only committed benchmark for this model is the 240-video validation
+# run in results/m5_val_benchmark.json (ROC-AUC=0.6203; selected validation threshold=0.5935).
+# These validation metrics are exploratory and must not be reported as independent test results.
 DEFAULT_MODEL_ID = "king1oo1/deepfake-model"
-DEFAULT_THRESHOLD = 0.6693
+DEFAULT_THRESHOLD = 0.5935
 DEFAULT_HF_CACHE_DIR = Path(__file__).resolve().parents[2] / "models" / "hf_cache"
 DEFAULT_ADAPTER_CANDIDATES = (
     Path(__file__).resolve().parents[2] / "models" / "m5_rtfs_siglip2_adapter.pt",

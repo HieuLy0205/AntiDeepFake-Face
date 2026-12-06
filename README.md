@@ -26,14 +26,28 @@ AntiDeepFake-Face/
 │   ├── components/           # Pipeline bridge, validators, HUD visualizer, webcam handler
 │   └── assets/               # Custom CSS theme
 ├── models/                   # Pretrained weights & local HuggingFace cache
-├── data/                     # Sample data & test metadata
-├── scripts/                  # Model downloaders, training, and benchmarking scripts
+├── data/                     # Tracked metadata; raw/test media stays local and gitignored
+├── scripts/                  # Dataset preparation, crop extraction, benchmarking & experiment aggregation
 ├── benchmark/                # Detector speed/accuracy benchmarks
 ├── results/                  # Verified benchmark & evaluation outputs
 ├── tests/                    # Unit, integration, and headless UI tests (pytest)
 ├── notebooks/                # Experimental notebooks
 └── project_management/       # Team planning & progress tracking
 ```
+
+## Reproducible Experiments & Data
+
+The current RTFS preparation flow is split into `scripts/prepare_rtfs_metadata.py`
+(metadata and leak-free split) and `scripts/extract_rtfs_crops.py` (face crops/cache);
+there is no separate `make_subset_local.py` in this repository. The experiment aggregation
+entry point is `scripts/evaluate_experiments.py`.
+
+
+See [`docs/experiments/EXPERIMENT_RUNBOOK.md`](docs/experiments/EXPERIMENT_RUNBOOK.md) for E1–E6
+protocols, CSV input schema, and commands. The committed RTFS metadata contains 800 records, but
+the referenced videos, user-collected E1–E4 samples, and optional fine-tuned M5 adapters are not
+included in this repository. See [`docs/data/DATA_SETUP.md`](docs/data/DATA_SETUP.md) before running
+experiments. Existing E5 numbers are a validation benchmark, not an independent test result.
 
 ## Project Overview
 

@@ -67,8 +67,17 @@ Kiểm thử trên CPU với ba ảnh mẫu từ Silent-Face-Anti-Spoofing.
 ## Deepfake detector (M5)
 
 - API tích hợp: `src.deepfake.predictor.predict_deepfake(face_crop)`.
-- Mô hình pretrained mặc định: `king1oo1/deepfake-model`.
+- Model Hugging Face mặc định: `king1oo1/deepfake-model`.
 - Trọng số fine-tuned tùy chọn: `models/m5_rtfs_siglip2_adapter.pt`.
-- Tải mô hình nền bằng `python scripts/download_m5_models.py`.
-- Các checkpoint fine-tuned không được commit lên Git; đặt chúng trong `models/` cục bộ.
-- Kết quả đánh giá và benchmark nằm trong `results/`; chỉ dùng số liệu đã xác minh từ các lần chạy tương ứng.
+- **Trạng thái trong repository ZIP:** adapter fine-tuned không có trong `models/` và bị loại khỏi Git bởi `.gitignore`.
+  Vì vậy, khi không cung cấp adapter cục bộ, wrapper tải model pretrained từ Hugging Face; không được mô tả lần chạy đó
+  là suy luận bằng checkpoint fine-tuned.
+- Tải model nền bằng `python scripts/download_m5_models.py`.
+- Nếu nhóm có checkpoint adapter được tạo từ lần huấn luyện có thể tái lập, đặt đúng tệp vào `models/` cục bộ
+  hoặc chỉ định `ADF_DEEPFAKE_ADAPTER_PATH`. Không commit checkpoint cá nhân hoặc tệp trọng số lớn lên Git.
+- `results/m5_val_benchmark.json` ghi benchmark validation trên 240 video, 5 frame/video cho 4 model ứng viên.
+  Model `king1oo1/deepfake-model` đạt ROC-AUC 0.6203, EER 0.4194 và accuracy 0.6333 tại threshold 0.50
+  trên split `val`. Đây không phải kết quả test độc lập.
+- Các số hiệu năng và metric của adapter fine-tuned chỉ được công bố khi checkpoint tương ứng và file kết quả
+  gốc của lần chạy được bàn giao cùng nhau. Không dùng các con số cũ trong comment mã nguồn làm bằng chứng
+  nếu checkpoint và artifact không có trong repository.

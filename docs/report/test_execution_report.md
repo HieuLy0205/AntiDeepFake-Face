@@ -63,3 +63,27 @@ Môi trường chạy: Windows, Python 3.13, pytest 9.2.0. Lệnh: `pytest -v te
 | UI-09 | Lỗi không truy cập được webcam | | M6 | |
 | UI-10 | Cảnh báo điểm sát ngưỡng | `Pass` | M6 | `25/11/2026` |
 | UI-11 | Xác minh không lưu file người dùng | `Pass` | M6 | `25/11/2026` |
+
+
+## 4. Kiểm tra lại trong môi trường đóng gói repository (06/12/2026)
+
+Lệnh được chạy lại trên bản ZIP hiện tại:
+
+```bash
+pytest -q
+```
+
+Kết quả: **77 passed, 1 failed**. Ca thất bại là `test_streamlit_app_headless_smoke`, nguyên nhân trực tiếp:
+`ModuleNotFoundError: No module named 'streamlit'` trong môi trường kiểm tra này. Đây là thiếu dependency môi trường,
+không phải bằng chứng cho thấy logic UI sai. `streamlit` đã được khai báo trong `requirements.txt`; cài đủ dependency
+rồi chạy lại test để xác nhận.
+
+Ngoài ra, `py_compile` trên `app/app.py` và script `scripts/audit_repo_readiness.py` đều xác nhận
+các module cốt lõi (`video_io`, `face_detection`, `anti_spoof`, `deepfake`, `decision`, `pipeline`) có thể
+import và cú pháp Streamlit hợp lệ. Kết quả hiện tại được lưu tại `results/repo_readiness_audit.json`.
+Artifact cũ được đổi tên thành `results/m5_e2e_demo_verification_legacy.json` vì nội dung import/syntax
+không còn khớp mã nguồn hiện tại. Audit tĩnh không thay thế chạy inference end-to-end; môi trường này
+thiếu `transformers`, `facenet_pytorch` và `streamlit`, đồng thời ZIP không có video RTFS-800.
+
+**UI-09:** vẫn chưa có kết quả kiểm thử thủ công, người thực hiện và ngày chạy. Không đánh dấu Pass khi chưa
+thực hiện thao tác chặn quyền camera / Device ID không tồn tại.

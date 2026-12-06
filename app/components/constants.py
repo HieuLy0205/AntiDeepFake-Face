@@ -58,7 +58,7 @@ DEFAULT_SAMPLE_FPS = 5
 DEFAULT_MAX_FRAMES = 30
 DEFAULT_N_FRAMES = 10
 DEFAULT_TAU_SPOOF = 0.60
-DEFAULT_TAU_DEEPFAKE = 0.65
+DEFAULT_TAU_DEEPFAKE = 0.5935
 DEFAULT_UNCERTAIN_MARGIN = 0.08
 
 # Giới hạn tải lên để đảm bảo hiệu năng chạy laptop (II.6)
@@ -130,7 +130,7 @@ CONFIG_PRESETS: Dict[str, Dict[str, Any]] = {
         "sample_fps": 5,
         "tau_spoof": 0.60,
         "enable_deepfake": True,
-        "tau_deepfake": 0.65,
+        "tau_deepfake": 0.5935,
         "uncertain_margin": 0.08,
     },
     "Kiểm tra nghiêm ngặt": {

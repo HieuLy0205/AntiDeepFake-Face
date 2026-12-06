@@ -30,14 +30,27 @@ AntiDeepFake-Face/
 │   ├── components/           # Cầu nối pipeline, validate đầu vào, vẽ HUD & webcam
 │   └── assets/               # Stylesheet CSS giao diện
 ├── models/                   # Trọng số model pretrained & cache HuggingFace cục bộ
-├── data/                     # Dữ liệu mẫu & metadata kiểm thử
-├── scripts/                  # Tải model, xử lý dữ liệu, huấn luyện & benchmark
+├── data/                     # Metadata được commit; video/ảnh thô lưu cục bộ và bị gitignore
+├── scripts/                  # Chuẩn bị dữ liệu, crop, benchmark & tổng hợp thực nghiệm
 ├── benchmark/                # Đo hiệu năng các bộ phát hiện khuôn mặt
 ├── results/                  # Kết quả benchmark & đánh giá định lượng
 ├── tests/                    # Bộ kiểm thử đơn vị & tích hợp (pytest)
 ├── notebooks/                # Notebook thực nghiệm
-└── project_management/       # Tài liệu phân công & tiến độ nhóm
+└── project_management/       # Nơi lưu tài liệu quản lý nhóm đã được xác nhận
 ```
+
+## Tái lập thực nghiệm & chuẩn bị dữ liệu
+
+Quy trình RTFS hiện được tách thành `scripts/prepare_rtfs_metadata.py` (metadata và chia tập
+không rò rỉ) và `scripts/extract_rtfs_crops.py` (crop khuôn mặt/cache); repository không có
+script riêng tên `make_subset_local.py`. Script tổng hợp kết quả là `scripts/evaluate_experiments.py`.
+
+
+Xem [`docs/experiments/EXPERIMENT_RUNBOOK.md`](docs/experiments/EXPERIMENT_RUNBOOK.md) để biết
+quy trình E1–E6, schema CSV và lệnh chạy. Metadata RTFS đã có 800 dòng nhưng video được tham chiếu,
+dữ liệu tự thu thập cho E1–E4 và adapter fine-tuned M5 không nằm trong repository. Đọc
+[`docs/data/DATA_SETUP.md`](docs/data/DATA_SETUP.md) trước khi chạy. Kết quả E5 hiện có là benchmark
+trên tập validation, không phải kết quả test độc lập.
 
 ## Tổng quan & Mục tiêu dự án
 

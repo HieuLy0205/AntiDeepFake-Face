@@ -1,0 +1,56 @@
+{
+  "scope": "static_import_and_syntax_audit_only",
+  "note": "This audit does not download model weights, access datasets, or run inference.",
+  "module_audit": {
+    "M3_video_io": {
+      "ready": true,
+      "detail": "src.video_io.reader.load_frames available"
+    },
+    "M3_face_detection": {
+      "ready": true,
+      "detail": "src.face_detection.detector.detect_and_crop available"
+    },
+    "M4_anti_spoof": {
+      "ready": true,
+      "detail": "src.anti_spoof.predictor.predict_spoof available"
+    },
+    "M5_deepfake": {
+      "ready": true,
+      "detail": "src.deepfake.predictor.predict_deepfake available"
+    },
+    "M1_decision": {
+      "ready": true,
+      "detail": "src.decision.aggregator.aggregate_decision available"
+    },
+    "M1_pipeline": {
+      "ready": true,
+      "detail": "src.pipeline.run_pipeline available"
+    },
+    "M6_streamlit_app_syntax": {
+      "ready": true,
+      "detail": "app/app.py syntax OK"
+    }
+  },
+  "dependencies": {
+    "streamlit": {
+      "available_in_audit_environment": false
+    },
+    "transformers": {
+      "available_in_audit_environment": false
+    },
+    "torch": {
+      "available_in_audit_environment": true
+    },
+    "facenet_pytorch": {
+      "available_in_audit_environment": false
+    },
+    "cv2": {
+      "available_in_audit_environment": true
+    },
+    "yaml": {
+      "available_in_audit_environment": true
+    }
+  },
+  "all_core_modules_ready": true,
+  "app_syntax_ready": true
+}
