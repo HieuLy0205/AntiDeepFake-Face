@@ -29,30 +29,37 @@ Hệ thống kiểm thử được tổ chức trong thư mục `tests/` gồm 3
 > pytest -v tests/
 > ```
 
+Môi trường chạy: Windows, Python 3.13, pytest 9.2.0. Lệnh: `pytest -v tests/`. Thu thập 75 ca, thời gian chạy 49,34 giây.
+ 
 | Tệp kiểm thử | Module mục tiêu | Số ca kiểm thử | Kết quả sau tích hợp | Ghi chú |
 |---|---|---:|---|---|
-| `tests/test_app_ui_logic.py` | `app/components/*` (M6) | 8 | `[TBD - Chạy pytest trên môi trường đầy đủ]` | Bao gồm 6 thông báo lỗi II.6 & DD8 |
-| `tests/test_video_io.py` | `src/video_io` (M3) | 4 | `[TBD - Chờ merge M3]` | Tự động skip nếu chưa có `src/video_io` |
-| `tests/test_face_detection.py` | `src/face_detection` (M3) | 3 | `[TBD - Chờ merge M3]` | Tự động skip nếu chưa có `src/face_detection` |
-| `tests/test_anti_spoof_deepfake.py` | `src/anti_spoof`, `src/deepfake` (M4, M5) | 2 | `[TBD - Chờ merge M4, M5]` | Kiểm tra hợp đồng xác suất |
-| `tests/test_decision.py` | `src/decision` (M1) | 6 | `[TBD - Chờ merge M1]` | Kiểm tra thứ tự ưu tiên DD6 |
-| `tests/test_evaluation.py` | `src/evaluation` (M2) | 1 | `[TBD - Chờ merge M2]` | Kiểm chứng APCER/BPCER/ACER |
-| `tests/test_pipeline_integration.py` | `src/pipeline.py` (M1) | 2 | `[TBD - Chờ merge M1]` | End-to-end ảnh & video |
-
+| `tests/test_app_ui_logic.py` | `app/components/*` (M6) | 14 | `14 passed` | 6 thông báo lỗi II.6, DD8, bộ đệm trượt, giao diện Streamlit chạy không đầu |
+| `tests/test_video_io.py` | `src/video_io` (M3) | 8 | `8 passed` | Tệp hỏng hoặc không tồn tại, ảnh đơn, video tổng hợp, tham số lấy mẫu |
+| `tests/test_face_detection.py` | `src/face_detection` (M3) | 10 | `10 passed` | 0, 1 và nhiều khuôn mặt, chọn bbox lớn nhất, gộp NMS |
+| `tests/test_anti_spoof.py` | `src/anti_spoof` (M4) | 12 | `12 passed` | 8 hàm test, hàm kiểm tra crop không hợp lệ chạy 5 tham số; gộp xác suất hai cấp, phân biệt chói lóa và nền phẳng |
+| `tests/test_deepfake_m5.py` | `src/deepfake` (M5) | 6 | `6 passed` | Tiền xử lý, không có mặt thì không nạp model, ensemble, nạp trọng số thật |
+| `tests/test_anti_spoof_deepfake.py` | `src/anti_spoof`, `src/deepfake` (M4, M5) | 2 | `2 passed` | Kiểm tra hợp đồng xác suất đầu ra |
+| `tests/test_decision.py` | `src/decision` (M1) | 6 | `6 passed` | Thứ tự ưu tiên DD6, ca sát ngưỡng, chế độ GĐ 1 |
+| `tests/test_evaluation.py` | `src/evaluation` (M2) | 1 | `1 passed` | Kiểm chứng APCER/BPCER/ACER |
+| `tests/test_pipeline_integration.py` | `src/pipeline.py` (M1) | 6 | `6 passed` | End-to-end ảnh và video, GĐ 1 và GĐ 2, tệp hỏng |
+| `tests/test_edge_cases.py` | `src/video_io`, `src/face_detection` (M3) | 7 | `7 passed` | 5 hàm test, ca 0 mặt chạy 3 giá trị ảnh (0, 255, 128) |
+| `tests/test_schemas.py` | `src/schemas.py` | 3 | `3 passed` | Khởi tạo `FramePacket` và `FaceCropResult` |
+| Tổng | | 75 | `75 passed` | 0 failed, 0 skipped |
+ 
 ---
 
 ## 3. Nhật ký kiểm thử giao diện thủ công (`tests/ui_test_scenarios.md`)
 
 | Mã TC | Mô tả ngắn | Kết quả (Pass/Fail) | Người kiểm tra | Ngày |
 |---|---|---|---|---|
-| UI-01 | Upload ảnh `Real` | `[TBD]` | M6 | `[TBD]` |
-| UI-02 | Upload video & timeline | `[TBD]` | M6 | `[TBD]` |
-| UI-03 | Webcam & bộ đệm trượt | `[TBD]` | M6 | `[TBD]` |
-| UI-04 | Thanh trượt `N`, `τ_s`, `τ_d`, GĐ 2 toggle | `[TBD]` | M6 | `[TBD]` |
-| UI-05 | Tệp hỏng / sai định dạng | `[TBD]` | M6 | `[TBD]` |
-| UI-06 | Video vượt giới hạn dung lượng/độ dài | `[TBD]` | M6 | `[TBD]` |
-| UI-07 | Ảnh không có khuôn mặt (`No_Face`) | `[TBD]` | M6 | `[TBD]` |
-| UI-08 | Ảnh nhiều khuôn mặt | `[TBD]` | M6 | `[TBD]` |
-| UI-09 | Lỗi không truy cập được webcam | `[TBD]` | M6 | `[TBD]` |
-| UI-10 | Cảnh báo điểm sát ngưỡng | `[TBD]` | M6 | `[TBD]` |
-| UI-11 | Xác minh không lưu file người dùng | `[TBD]` | M6 | `[TBD]` |
+| UI-01 | Upload ảnh `Real` | `Pass` | M6 | `25/11/2026` |
+| UI-02 | Upload video & timeline | `Pass` | M6 | `25/11/2026` |
+| UI-03 | Webcam & bộ đệm trượt | `Pass` | M6 | `25/11/2026` |
+| UI-04 | Thanh trượt `N`, `τ_s`, `τ_d`, GĐ 2 toggle | `Pass` | M6 | `25/11/2026` |
+| UI-05 | Tệp hỏng / sai định dạng | `Pass` | M6 | `25/11/2026` |
+| UI-06 | Video vượt giới hạn dung lượng/độ dài | `Pass` | M6 | `25/11/2026` |
+| UI-07 | Ảnh không có khuôn mặt (`No_Face`) | `Pass` | M6 | `25/11/2026` |
+| UI-08 | Ảnh nhiều khuôn mặt | `Pass` | M6 | `25/11/2026` |
+| UI-09 | Lỗi không truy cập được webcam | | M6 | |
+| UI-10 | Cảnh báo điểm sát ngưỡng | `Pass` | M6 | `25/11/2026` |
+| UI-11 | Xác minh không lưu file người dùng | `Pass` | M6 | `25/11/2026` |

@@ -1,4 +1,7 @@
 import math
+import sys
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 
@@ -42,6 +45,62 @@ def test_predict_skips_level2_below_spoof_threshold(sample_face_crop_224):
     assert probabilities == pytest.approx(
         {"real": 0.8, "printed": 0.1, "onscreen": 0.1}
     )
+
+
+def test_default_level1_uses_predict_level1_from_module(
+    sample_face_crop_224, monkeypatch
+):
+    """Mặc định phải gọi predictor Level 1 thật, không dùng kết quả mock cũ."""
+    received_crops = []
+
+    def fake_predict_level1(crop):
+        received_crops.append(crop)
+        return 0.9, 0.1
+
+    monkeypatch.setitem(
+        sys.modules,
+        "src.anti_spoof.level1",
+        SimpleNamespace(predict_level1=fake_predict_level1),
+    )
+    model = AntiSpoofModel(
+        level2_predictor=lambda crop: pytest.fail("Level 2 should not be called")
+    )
+
+    probabilities = model.predict(sample_face_crop_224)
+
+    assert len(received_crops) == 1
+    assert received_crops[0] is sample_face_crop_224
+    assert probabilities == pytest.approx(
+        {"real": 0.9, "printed": 0.05, "onscreen": 0.05}
+    )
+
+
+def test_default_level2_uses_predict_level2_from_module(
+    sample_face_crop_224, monkeypatch
+):
+    """Khi Level 1 phát hiện spoof, mặc định gọi heuristic Level 2."""
+    received_crops = []
+
+    def fake_predict_level2(crop):
+        received_crops.append(crop)
+        return 0.85, 0.15
+
+    monkeypatch.setitem(
+        sys.modules,
+        "src.anti_spoof.level2",
+        SimpleNamespace(predict_level2=fake_predict_level2),
+    )
+    model = AntiSpoofModel(level1_predictor=lambda crop: (0.05, 0.95))
+
+    probabilities = model.predict(sample_face_crop_224)
+
+    assert len(received_crops) == 1
+    assert received_crops[0] is sample_face_crop_224
+    assert probabilities == pytest.approx(
+        {"real": 0.05, "printed": 0.8075, "onscreen": 0.1425}
+    )
+    assert math.isclose(sum(probabilities.values()), 1.0)
+
 
 @pytest.mark.parametrize(
     "crop",
@@ -99,3 +158,24 @@ def test_predict_spoof_rejects_crop_without_face():
 
     with pytest.raises(ValueError, match="detected face"):
         predict_spoof(FaceCropResult(frame_id=0, has_face=False))
+
+
+def test_level2_distinguishes_glare_grid_from_flat_matte():
+    """Level 2 FFT + glare phải trả xác suất hợp lệ và nghiêng về On-screen khi có lưới/chói sáng."""
+    from src.anti_spoof.level2 import predict_level2
+
+    # Ảnh giấy in mờ phẳng, ít tương phản
+    matte = np.full((128, 128, 3), 115, dtype=np.uint8)
+    matte[20:100, 20:100] = 135
+    p_print_m, p_screen_m = predict_level2(matte)
+    assert 0.01 <= p_print_m <= 0.99 and 0.01 <= p_screen_m <= 0.99
+    assert math.isclose(p_print_m + p_screen_m, 1.0, rel_tol=1e-6)
+
+    # Ảnh màn hình có sọc lưới tần số cao + vùng phản xạ chói sáng
+    screen = np.zeros((128, 128, 3), dtype=np.uint8)
+    screen[:, :, 2] = 180
+    screen[::3, ::3, :] = 250
+    screen[10:35, 10:35, :] = 255
+    p_print_s, p_screen_s = predict_level2(screen)
+    assert math.isclose(p_print_s + p_screen_s, 1.0, rel_tol=1e-6)
+    assert p_screen_s > p_screen_m
