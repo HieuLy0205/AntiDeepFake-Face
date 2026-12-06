@@ -45,14 +45,14 @@ Hệ thống kiểm thử được tổ chức trong thư mục `tests/` gồm 3
 
 | Mã TC | Mô tả ngắn | Kết quả (Pass/Fail) | Người kiểm tra | Ngày |
 |---|---|---|---|---|
-| UI-01 | Upload ảnh `Real` | `[TBD]` | M6 | `[TBD]` |
-| UI-02 | Upload video & timeline | `[TBD]` | M6 | `[TBD]` |
-| UI-03 | Webcam & bộ đệm trượt | `[TBD]` | M6 | `[TBD]` |
-| UI-04 | Thanh trượt `N`, `τ_s`, `τ_d`, GĐ 2 toggle | `[TBD]` | M6 | `[TBD]` |
-| UI-05 | Tệp hỏng / sai định dạng | `[TBD]` | M6 | `[TBD]` |
-| UI-06 | Video vượt giới hạn dung lượng/độ dài | `[TBD]` | M6 | `[TBD]` |
-| UI-07 | Ảnh không có khuôn mặt (`No_Face`) | `[TBD]` | M6 | `[TBD]` |
-| UI-08 | Ảnh nhiều khuôn mặt | `[TBD]` | M6 | `[TBD]` |
-| UI-09 | Lỗi không truy cập được webcam | `[TBD]` | M6 | `[TBD]` |
-| UI-10 | Cảnh báo điểm sát ngưỡng | `[TBD]` | M6 | `[TBD]` |
-| UI-11 | Xác minh không lưu file người dùng | `[TBD]` | M6 | `[TBD]` |
+| UI-01 | Upload ảnh `Real` | `Pass` | M6 | `25/11/2026` |
+| UI-02 | Upload video & timeline | `Pass` | M6 | `25/11/2026` |
+| UI-03 | Webcam & bộ đệm trượt | `Pass` | M6 | `25/11/2026` |
+| UI-04 | Thanh trượt `N`, `τ_s`, `τ_d`, GĐ 2 toggle | `Pass` | M6 | `25/11/2026` |
+| UI-05 | Tệp hỏng / sai định dạng | `Pass` | M6 | `25/11/2026` |
+| UI-06 | Video vượt giới hạn dung lượng/độ dài | `Pass` | M6 | `25/11/2026` |
+| UI-07 | Ảnh không có khuôn mặt (`No_Face`) | `Pass` | M6 | `25/11/2026` |
+| UI-08 | Ảnh nhiều khuôn mặt | `Pass` | M6 | `25/11/2026` |
+| UI-09 | Lỗi không truy cập được webcam | `` | M6 | `25/11/2026` |
+| UI-10 | Cảnh báo điểm sát ngưỡng | `Pass` | M6 | `25/11/2026` |
+| UI-11 | Xác minh không lưu file người dùng | `Pass` | M6 | `25/11/2026` |
