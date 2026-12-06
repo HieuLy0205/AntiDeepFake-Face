@@ -67,7 +67,7 @@ Môi trường chạy: Windows, Python 3.13, pytest 9.2.0. Lệnh: `pytest -v te
 
 ## 4. Kiểm tra lại trong môi trường đóng gói repository (06/12/2026)
 
-Lệnh được chạy lại trên bản ZIP hiện tại:
+Lệnh được chạy lại trên bản hiện tại:
 
 ```bash
 pytest -q
