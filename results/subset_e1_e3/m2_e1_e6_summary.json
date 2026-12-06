@@ -1,0 +1,53 @@
+{
+  "metadata": "data/metadata_subset.csv",
+  "config": "configs/evaluation.yaml",
+  "n_samples": 60,
+  "experiments": {
+    "E1": {
+      "n_samples": 60,
+      "accuracy": 0.8167,
+      "apcer": 0.0333,
+      "bpcer": 0.2333,
+      "acer": 0.1333,
+      "auc": 0.625,
+      "elapsed_s": 1001.93,
+      "avg_latency_ms": 16697.77
+    },
+    "E2": [
+      {
+        "split": "test",
+        "n_samples": 30,
+        "accuracy": 0.8333,
+        "apcer": 0.0,
+        "bpcer": 0.2,
+        "acer": 0.1
+      },
+      {
+        "split": "val",
+        "n_samples": 30,
+        "accuracy": 0.8,
+        "apcer": 0.0667,
+        "bpcer": 0.2667,
+        "acer": 0.1667
+      }
+    ],
+    "E3": [
+      {
+        "source": "kaggle_ffpp",
+        "y_true": "Deepfake",
+        "n_samples": 30,
+        "exact_match_rate": 0.8667,
+        "false_accept_as_real_rate": 0.0333,
+        "false_reject_real_rate": ""
+      },
+      {
+        "source": "kaggle_ffpp",
+        "y_true": "Real",
+        "n_samples": 30,
+        "exact_match_rate": 0.7667,
+        "false_accept_as_real_rate": "",
+        "false_reject_real_rate": 0.2333
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+source,y_true,n_samples,exact_match_rate,false_accept_as_real_rate,false_reject_real_rate
+kaggle_ffpp,Deepfake,30,0.8667,0.0333,
+kaggle_ffpp,Real,30,0.7667,,0.2333
