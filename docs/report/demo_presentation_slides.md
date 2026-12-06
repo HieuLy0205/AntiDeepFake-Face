@@ -8,7 +8,7 @@
 ## Slide 1: Trang bìa
 - **Tiêu đề:** AntiDeepFake-Face: Hệ thống Phát hiện Gian lận Khuôn mặt
 - **Phân loại 4+1 lớp:** `Real`, `Printed`, `On-screen`, `Deepfake`, `No_Face`
-- **Nhóm thực hiện (6 thành viên):** M1 (Nguyễn Phông), M2 (Triệu Nguyễn Cát Tường), M3 (Khoa Phạm), M4 (Nguyễn Thanh Hảo), M5 (Lê Minh Thành, Nguyễn Phông), M6 (Lý Trọng Hiếu).
+- **Nhóm thực hiện (6 thành viên):** M1 (Nguyễn Phông), M2 (Triệu Nguyễn Cát Tường), M3 (Khoa Phạm), M4 (Nguyễn Thanh Hảo), M5 (Lê Minh Thành; tích hợp luồng bởi Nguyễn Phông), M6 (Lý Trọng Hiếu).
 
 ---
 
@@ -50,25 +50,34 @@
 ---
 
 ## Slide 6: Kết quả Thực nghiệm GĐ 1 — Anti-Spoof (E1, E2, E3)
-- **E1 (Real vs Spoof):** Chưa có prediction log `val/test` từ dữ liệu tự thu thập; chưa công bố `τ_s`, APCER, BPCER, ACER.
-- **E2 (3 lớp Real / Printed / On-screen):** Chưa có confusion matrix test 3×3; unit test không thay thế đánh giá trên tập test thật.
-- **E3 (Chéo miền):** Chưa có log dự đoán ghép theo domain; dữ liệu tự thu thập chưa có trong ZIP.
+- **Phạm vi đánh giá hiện tại (`E1–E3`):** Chạy trên **tập con cân bằng $N = 60$ mẫu** (30 `Real`, 30 `Deepfake`, chia đều `val`/`test` trên `kaggle_ffpp`) do giới hạn thời gian và tài nguyên đánh giá toàn bộ tập dữ liệu.
+- **Chỉ số tổng hợp trên tập con ($N = 60$):**
+  - **Accuracy:** `0.8167` (`test`: `0.8333`, `val`: `0.8000`)
+  - **APCER:** `0.0333` (1/30 mẫu `Deepfake` lọt) | **BPCER:** `0.2333` (7/30 mẫu `Real` lệch, chủ yếu sang `On-screen` 5/7 ca) | **ACER:** `0.1333`
+  - **ROC-AUC:** `0.625`
+- **Lưu ý minh bạch:** Đánh giá đầy đủ trên toàn bộ tập 3 lớp (`Real` / `Printed` / `On-screen`), ma trận nhầm lẫn 3×3 đầy đủ và đối chiếu chéo miền quy mô lớn chưa hoàn tất do thiếu thời gian thực nghiệm.
 
 ---
 
 ## Slide 7: Ảnh hưởng Số frame `N` & Nhánh Deepfake (E4, E5)
-- **E4 (`N ∈ {1, 5, 10, 30}`):** Chưa có log dự đoán/độ trễ theo từng N; chưa vẽ đường cong ACER–latency.
-- **E5 (M5 Real vs Deepfake, validation 240 video, 5 frame/video):** Model `king1oo1/deepfake-model` đạt ROC-AUC `0.6203`, EER `0.4194`, accuracy `0.6333` tại ngưỡng `0.50`. Đây là kết quả validation, không phải test độc lập; chưa có confusion matrix 4 lớp.
+- **E4 (`N ∈ {1, 5, 10, 30}`):** Chưa hoàn tất khảo sát đầy đủ toàn bộ các mức `N` và vẽ đường cong `ACER–latency` do giới hạn thời gian và tài nguyên chạy thực nghiệm.
+- **E5 (M5 `Real vs Deepfake`, tập `val` 240 video, 5 frame/video):**
+  - `king1oo1/deepfake-model` dẫn đầu trên tập `val` với **ROC-AUC `0.6203`**, **EER `0.4194`**, **Accuracy `0.6333`** tại ngưỡng `0.50`.
+  - Các mô hình còn lại trên tập `val`: `prithivMLmods/Deep-Fake-Detector-v2-Model` (`ROC-AUC = 0.5936`), `prithivMLmods/Deepfake-Detect-Siglip2` (`0.4819`), `dima806/deepfake_vs_real_image_detection` (`0.4306`).
+  - *Lưu ý:* Đây là kết quả trên tập `val` (chưa phải `test` độc lập) và chưa có ma trận nhầm lẫn 4 lớp đầy đủ.
 
 ![So sánh ROC-AUC E5 trên tập validation](../../results/e5_val_roc_auc_comparison.png)
 
 ---
 
 ## Slide 8: Hiệu năng Hệ thống & Kiểm thử (E6 & Mục II.7)
-- **E6 (CPU Performance — M5 inference only):** Model M5 đạt 11.37–15.00 FPS ở batch=1 (66.66–87.93 ms/frame); batch=10 đạt 13.72–19.00 FPS. Chưa có đo end-to-end theo ảnh/video/webcam.
+- **E6 (CPU Performance & Kiểm chứng E2E):**
+  - **Suy luận M5 trên CPU (`batch=1`):** đạt **11.37–15.00 FPS** (`66.66–87.93 ms/frame`), `batch=10` đạt **13.72–19.00 FPS**.
+  - **Kiểm chứng E2E (`m5_e2e_demo_verification.json`):** đã chạy trên 5 kịch bản video ($N=10$), đạt `5/5` đúng kịch bản với `effective_e2e_fps` từ **3.23 đến 4.54 FPS** (`module_audit` `ready: true` cả 7 module).
+  - *Lưu ý:* Đo đầy đủ mọi chế độ (ảnh đơn, video ngắn, webcam) và quét cấu hình phần cứng rộng hơn chưa hoàn tất do hạn chế thời gian và tài nguyên/máy tính.
 
 ![FPS suy luận M5 trên CPU, batch 1](../../results/m5_cpu_batch1_fps.png)
-- **Kiểm thử (M6):** Repository ghi nhận 75/75 test ở môi trường nhóm. Khi kiểm tra lại trong môi trường đóng gói hiện tại: 74 passed, 1 test không chạy do thiếu dependency `streamlit`; UI-09 vẫn chưa có nhật ký thực thi.
+- **Kiểm thử (M6):** Repository ghi nhận **75/75 test** pass ở môi trường nhóm; khi kiểm tra lại trong môi trường đóng gói hiện tại ghi nhận **74 passed**, 1 test không chạy do thiếu dependency `streamlit`, và `UI-09` chưa có nhật ký thực thi.
 
 ---
 
@@ -84,7 +93,7 @@
 1. **Ưu tiên DD6:** Video Deepfake chiếu qua màn hình rồi quay lại sẽ bị gán **`On-screen`** (đúng bản chất tấn công vật lý qua màn hình nhưng hạn chế phân tách đồng thời).
 2. **Lệch miền (Domain shift):** Nhạy với ánh sáng yếu, ngược sáng, độ phân giải webcam.
 3. **Ngữ cảnh crop:** Camera quá sát làm mất viền giấy/màn hình giảm độ chính xác phân biệt `Printed`/`On-screen`.
-4. **Hiệu năng CPU:** Chạy đồng thời hai nhánh nặng ở `N = 30` làm giảm FPS.
+4. **Giới hạn thời gian, tài nguyên/máy tính & CPU:** Thực nghiệm `E1–E3` mới chạy trên tập con `N = 60`, các quét mở rộng `E4–E6` chưa chạy đầy đủ do hạn chế thời gian và tài nguyên máy tính, đồng thời chạy đồng thời hai nhánh hoặc ở `N = 30` trên CPU làm giảm FPS.
 
 ---
 
@@ -99,5 +108,5 @@
 
 ## Slide 12: Tổng kết & Q&A
 - Hoàn thành hệ thống tích hợp End-to-End **AntiDeepFake-Face** theo đúng quy ước kiến trúc 6 thành viên.
-- Mã nguồn module hóa sạch, dễ thay thế model, kèm bộ kiểm thử tự động & tài liệu thực nghiệm đầy đủ.
+- Mã nguồn module hóa sạch, dễ thay thế model, kèm bộ kiểm thử tự động & tài liệu thực nghiệm minh bạch.
 - **Cảm ơn Thầy/Cô và các bạn đã lắng nghe — Mời đặt câu hỏi!**
